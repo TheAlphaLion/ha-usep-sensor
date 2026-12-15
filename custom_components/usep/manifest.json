@@ -1,14 +1,13 @@
 {
   "domain": "usep",
   "name": "USEP — Singapore Electricity Price",
-  "version": "1.0.8",
-  "documentation": "https://github.com/TheAlphaLion/ha-usep-sensor",
-  "issue_tracker": "https://github.com/TheAlphaLion/ha-usep-sensor/issues",
-  "codeowners": ["@YOUR_GITHUB_USERNAME"],
-  "requirements": ["aiohttp>=3.9.0", "pytz>=2024.1"],
-  "dependencies": [],
-  "after_dependencies": [],
+  "codeowners": ["@TheAlphaLion"],
   "config_flow": true,
+  "documentation": "https://github.com/TheAlphaLion/ha-usep-sensor",
+  "integration_type": "service",
   "iot_class": "cloud_polling",
-  "quality_scale": "custom"
+  "issue_tracker": "https://github.com/TheAlphaLion/ha-usep-sensor/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.9"
 }

@@ -2,22 +2,25 @@
 
 from __future__ import annotations
 
-from homeassistant import config_entries
-from homeassistant.core import callback
+from typing import Any
+
+from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 
 from .const import DOMAIN
 
 
-class USEPConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+class USEPConfigFlow(ConfigFlow, domain=DOMAIN):
     """
     One-step setup: the integration needs no user input.
-    Clicking Submit immediately creates the entry and all sensors.
+    Clicking Submit creates the entry and all sensors. A second instance is
+    blocked by "single_config_entry" in manifest.json.
     """
 
     VERSION = 1
 
-    async def async_step_user(self, user_input=None):
-        # Prevent more than one instance
+    async def async_step_user(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
         await self.async_set_unique_id(DOMAIN)
         self._abort_if_unique_id_configured()
 
@@ -27,5 +30,5 @@ class USEPConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 data={},
             )
 
-        # Show an empty confirmation form (no fields to fill in)
+        # Empty confirmation form (no fields to fill in)
         return self.async_show_form(step_id="user")
