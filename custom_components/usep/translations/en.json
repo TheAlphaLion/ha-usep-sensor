@@ -1,1 +1,14 @@
-
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "USEP — Singapore Electricity Price",
+        "description": "Adds sensors for the Uniform Singapore Energy Price (USEP) from EMC's public NEMS Prices page. No configuration is needed."
+      }
+    },
+    "abort": {
+      "already_configured": "USEP is already set up.",
+      "single_instance_allowed": "USEP is already set up. Only one instance is supported."
+    }
+  }
+}
